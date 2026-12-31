@@ -1,37 +1,79 @@
-import model from "./config/model.js";
-import { questionsSchema } from "./schemas/question.schema.js";
+// import questionChain from "./chains/question.chain.js";
+// import { questionsSchema } from "./schemas/question.schema.js";
 
-// Create a model that generates structured output
-const structuredModel = model.withStructuredOutput(
-    questionsSchema,
-    {
-        name: "interview_questions"
-    }
-);
+// // User input
+// const input = {
+//     topic: "Java Collections",
+//     difficulty: "Intermediate",
+//     numberOfQuestions: 3
+// };
 
-// Generate questions
-// const response = await structuredModel.invoke(
-//     `Generate 3 intermediate Java Collections interview questions.
+// // Execute the chain
+// const response = await questionChain.invoke(input);
 
-//      Return each question with its difficulty.
-//      Follow the provided schema.`
-// );
+// // Validate the response
+// const result = questionsSchema.safeParse(response);
 
-const response = await structuredModel.invoke(
-    `Generate 3 Java Collections interview questions.
+// if (result.success) {
+//     console.log("\nGenerated Interview Questions:\n");
 
-     For every question, set difficulty to "Expert".`
-);
+//     result.data.questions.forEach((item, index) => {
+//         console.log(`${item.question}`);
+//         console.log(`   Difficulty: ${item.difficulty}\n`);
+//     });
 
-console.log("Structured Response:");
+//     console.log("Validation successful!");
+// } else {
+//     console.log("Validation failed!");
+//     console.log(result.error.issues);
+// }
+
+
+// import model from "./config/model.js";
+// import jsonParser from "./parsers/question.parser.js";
+
+// const prompt = `
+// Generate three Java Collections interview questions.
+
+// Return ONLY valid JSON in this exact structure:
+
+// {
+//     "topic": "Java Collections",
+//     "questions": [
+//         "Question 1",
+//         "Question 2",
+//         "Question 3"
+//     ]
+// }
+// `;
+
+// const chain = model.pipe(jsonParser);
+
+// const response = await chain.invoke(prompt);
+
+// console.log(response);
+
+// console.log("\nTopic:", response.topic);
+
+// console.log("\nQuestions:");
+
+// response.questions.forEach((question, index) => {
+//     console.log(`${index + 1}. ${question}`);
+// });
+
+// console.log("\nType:", typeof response);
+
+import explanationChain from "./chains/explanation.chain.js";
+
+const input = {
+    topic: "Java Collections",
+    questions: `
+        1. What is ArrayList?
+        2. What is HashMap?
+    `
+};
+
+const response = await explanationChain.invoke(input);
+
+console.log("\nInterview Question Explanations:\n");
 console.log(response);
-
-const validationResult = questionsSchema.safeParse(response);
-
-if (validationResult.success) {
-    console.log("Validation successful!");
-    console.log(validationResult.data);
-} else {
-    console.log("Validation failed!");
-    console.log(validationResult.error.issues);
-}
