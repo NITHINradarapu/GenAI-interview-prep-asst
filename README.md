@@ -97,7 +97,11 @@ questions.forEach(({ question, difficulty }, index) => {
 ## Configuration
 
 The model is set in `src/config/model.js`:
+<<<<<<< HEAD
 
+=======
+Local OLLAMA models are used
+>>>>>>> 6b37520 (Updated readme)
 ```js
 const model = new ChatOllama({
   model: "qwen3:4b",
